@@ -1,0 +1,44 @@
+{
+  "prompt": "Square sprite sheet, 3 columns by 3 rows, exactly 9 game items.\nRow one: (1) A short stubby bright golden key pointing DOWN, with an oversized ROUND head that is an entirely flat blank ivory disk, large gold border, very short gold shaft with two teeth. (2) An empty rounded square tile, very dark plum indented center with gold rim, completely blank. (3) A filled rounded square tile, light ivory center with gold rim, completely blank.\nRow two: (1) front view of an EMPTY little wooden and iron domed animal cage with an arched roof, NO base background and wide bright cyan opening in middle, absolutely NO bars in middle, only a wooden frame around the edge. (2) separate silver iron cage door consisting of ONLY THREE thin vertical straight silver bars joined at the very top and very bottom by thin horizontal rods, cyan gaps. (3) a tiny shiny closed gold padlock with black keyhole.\nRow three: (1) large ornate sparkling horizontal golden skeleton key pointing RIGHT with a red heart-shaped ruby at the round end, and two teeth, magical. (2) a simple gold open padlock with a lifted shackle. (3) a little red pixel heart.\nChunky 16-bit pixel art for a young children's game, Game Boy Advance style. Bright, round, friendly and funny. Clean dark outlines, simple readable shapes, limited color palette, large characters, plain uncluttered background behind the action. No text, no realistic weapons, nothing scary. Use the reference only for sprite style and character design. No scene. Solid perfectly flat bright cyan #00ffff background everywhere. One sprite centered in each equal invisible cell, generous padding, no shadows or grid lines. Sharp square pixel steps throughout.",
+  "refs": [
+    "art/reference/level-6-v4.png"
+  ],
+  "model": "OpenAI built-in imagegen",
+  "sheet": "rescue.png",
+  "colors": 32,
+  "tol": 85,
+  "ink": [
+    32,
+    19,
+    46
+  ],
+  "cols": 3,
+  "rows": 3,
+  "names": [
+    "letter-key",
+    "slot",
+    "filled",
+    "cage",
+    "bars",
+    "lock",
+    "magic-key",
+    "unlocked",
+    "heart"
+  ],
+  "height": {
+    "default": 24,
+    "letter-key": 44,
+    "cage": 57,
+    "bars": 36,
+    "lock": 15,
+    "unlocked": 16,
+    "magic-key": 24,
+    "heart": 11
+  },
+  "flat": [
+    "cage",
+    "bars",
+    "slot",
+    "filled"
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "prompt": "Square glyph chart FOUR columns and FOUR rows of the following 16 individual uppercase alphabet letters in precisely this order, one centered in each imaginary square cell:\nA B C D\nE F G I\nK L O R\nT U W X\nLarge, very legible, completely solid dark purple-black (#241134) blocky uppercase sans serif letters, same height, thick bold strokes. Just flat ink letters, absolutely NO border, outline, highlights, shine, shadows, or gradients. Uppercase I must have top and bottom bars. Solid cyan background, even through the spaces inside each letter.\nSharp chunky 16-bit arcade pixel font. No decorations. Use the reference only for sprite style and character design. No scene. Solid perfectly flat bright cyan #00ffff background everywhere. One sprite centered in each equal invisible cell, generous padding, no shadows or grid lines. Sharp square pixel steps throughout.",
+  "refs": [
+    "art/reference/level-6-v4.png"
+  ],
+  "model": "OpenAI built-in imagegen",
+  "sheet": "abc.png",
+  "colors": 32,
+  "tol": 85,
+  "ink": [
+    32,
+    19,
+    46
+  ],
+  "cols": 4,
+  "rows": 4,
+  "names": [
+    "glyph-A",
+    "glyph-B",
+    "glyph-C",
+    "glyph-D",
+    "glyph-E",
+    "glyph-F",
+    "glyph-G",
+    "glyph-I",
+    "glyph-K",
+    "glyph-L",
+    "glyph-O",
+    "glyph-R",
+    "glyph-T",
+    "glyph-U",
+    "glyph-W",
+    "glyph-X"
+  ],
+  "height": 13,
+  "plain": [
+    "glyph-A",
+    "glyph-B",
+    "glyph-C",
+    "glyph-D",
+    "glyph-E",
+    "glyph-F",
+    "glyph-G",
+    "glyph-I",
+    "glyph-K",
+    "glyph-L",
+    "glyph-O",
+    "glyph-R",
+    "glyph-T",
+    "glyph-U",
+    "glyph-W",
+    "glyph-X"
+  ],
+  "flat": [
+    "glyph-A",
+    "glyph-B",
+    "glyph-C",
+    "glyph-D",
+    "glyph-E",
+    "glyph-F",
+    "glyph-G",
+    "glyph-I",
+    "glyph-K",
+    "glyph-L",
+    "glyph-O",
+    "glyph-R",
+    "glyph-T",
+    "glyph-U",
+    "glyph-W",
+    "glyph-X"
+  ]
+}

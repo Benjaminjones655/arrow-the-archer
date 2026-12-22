@@ -1,0 +1,28 @@
+{
+  "prompt": "Square 2 columns x 2 rows sprite sheet of 4 separate menu icons, equal spacing. Upper left: dark charcoal handheld console D-pad with yellow triangular left and right arrows on its left and right arms. Upper right: dark charcoal handheld console D-pad with yellow up and down arrows on the upper and lower arms. Lower left: gold medal star with dark border. Lower right: an unearned dark charcoal round medal with a light silver border and inner unearned empty star. No letters or numbers.\nChunky 16-bit pixel art for a young children's game, Game Boy Advance style. Bright, round, friendly and funny. Clean dark outlines, simple readable shapes, limited color palette, large characters, plain uncluttered background behind the action. No text, no realistic weapons, nothing scary. Use the reference only for sprite style and character design. No scene. Solid perfectly flat bright cyan #00ffff background everywhere. One sprite centered in each equal invisible cell, generous padding, no shadows or grid lines. Sharp square pixel steps throughout.",
+  "refs": [
+    "art/reference/level-6-v4.png"
+  ],
+  "model": "OpenAI built-in imagegen",
+  "sheet": "directions.png",
+  "colors": 32,
+  "tol": 85,
+  "ink": [
+    32,
+    19,
+    46
+  ],
+  "cols": 2,
+  "rows": 2,
+  "names": [
+    "horizontal",
+    "vertical",
+    "earned",
+    "empty"
+  ],
+  "height": {
+    "default": 27,
+    "earned": 21,
+    "empty": 18
+  }
+}

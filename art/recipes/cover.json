@@ -1,0 +1,23 @@
+{
+  "prompt": "Landscape 3:2 pixel-art box art, one full scene for the game. Make huge readable golden yellow outlined lettering in two lines \"Arrow\" and \"the Archer\" at top-center in the INNER TWO THIRDS of the image width, above the faces. Underneath, a lively close-up of the happy blond boy with green cap with red feather holding a toy bow and facing right and his best friend cute blue eyed orange Fox with blue cap and yellow feather, on lower left. On lower right one surprised comic dark knight with oversized visor and two big white eyes. Green hills and purple castle in the background under a bright blue sky. Bold and striking and extremely crisp. No HUD, no borders, no other lettering.\nChunky 16-bit pixel art for a young children's game, Game Boy Advance style. Bright, round, friendly and funny. Clean dark outlines, simple readable shapes, limited color palette, large characters, plain uncluttered background behind the action. Only the exact title Arrow the Archer, no realistic weapons, nothing scary.",
+  "refs": [
+    "art/src/opening.png",
+    "art/reference/level-6-v4.png"
+  ],
+  "model": "OpenAI built-in imagegen",
+  "sheet": "cover.png",
+  "colors": 32,
+  "tol": 85,
+  "ink": [
+    32,
+    19,
+    46
+  ],
+  "out": "art/cover.png",
+  "col": 0,
+  "row": 0,
+  "floor": 0.8166666666666667,
+  "grid": 1,
+  "width": 1620,
+  "height": 1080
+}

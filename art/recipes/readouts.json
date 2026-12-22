@@ -1,0 +1,70 @@
+{
+  "prompt": "Square text sprite sheet for a retro pixel game. EXACTLY 3 columns by 4 rows in an even invisible grid. Each of the 12 cells contains one short text label, exactly as given, horizontally and vertically centered within its cell. They are plain standalone bold cream white text with a single dark-purple outline and no other objects. NO panels, backgrounds, decorations, icons or buttons. Use extremely simple legible chunky square-pixel 7-pixel-tall retro arcade font, no smoothing. Consistent size text. Spell exactly with case, colons, percent and tiny degree ring symbols as given. \nTop row from left to right: \"Power:\" then \"Angle:\" then \"100%\"\nSecond row from left to right: \"20%\" then \"40%\" then \"60%\"\nThird row from left to right: \"80%\" then \"10°\" then \"25°\"\nFourth row from left to right: \"40°\" then \"55°\" then \"70°\"\nDo not include quotation marks.\nChunky 16-bit pixel art for a young children's game, Game Boy Advance style. Bright, round, friendly and funny. Clean dark outlines, simple readable shapes, limited color palette, large characters, plain uncluttered background behind the action. Only the requested text, no realistic weapons, nothing scary. Use the reference only for sprite style and character design. No scene. Solid perfectly flat bright cyan #00ffff background everywhere. One sprite centered in each equal invisible cell, generous padding, no shadows or grid lines. Sharp square pixel steps throughout.",
+  "refs": [
+    "art/reference/level-6-v4.png"
+  ],
+  "model": "OpenAI built-in imagegen",
+  "sheet": "readouts.png",
+  "colors": 3,
+  "tol": 115,
+  "ink": [
+    32,
+    19,
+    46
+  ],
+  "cols": 3,
+  "rows": 4,
+  "names": [
+    "power-label",
+    "angle-label",
+    "power-100",
+    "power-20",
+    "power-40",
+    "power-60",
+    "power-80",
+    "angle-10",
+    "angle-25",
+    "angle-40",
+    "angle-55",
+    "angle-70"
+  ],
+  "flat": [
+    "power-label",
+    "angle-label",
+    "power-100",
+    "power-20",
+    "power-40",
+    "power-60",
+    "power-80",
+    "angle-10",
+    "angle-25",
+    "angle-40",
+    "angle-55",
+    "angle-70"
+  ],
+  "dark": 1.45,
+  "plain": [
+    "power-label",
+    "angle-label",
+    "power-100",
+    "power-20",
+    "power-40",
+    "power-60",
+    "power-80",
+    "angle-10",
+    "angle-25",
+    "angle-40",
+    "angle-55",
+    "angle-70"
+  ],
+  "f": {
+    "default": 10.25,
+    "power-label": 6.55,
+    "angle-label": 6.75,
+    "angle-10": 7.25,
+    "angle-25": 7.25,
+    "angle-40": 7.25,
+    "angle-55": 7.25,
+    "angle-70": 7.25
+  }
+}

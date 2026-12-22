@@ -1,0 +1,36 @@
+{
+  "prompt": "One square pixel art game sprite sheet. EXACTLY THREE columns and FOUR rows of twelve separate isolated icons spaced in a strict invisible rectangular grid. No borders between cells. First nine cells: equal-sized, matching level number badges. Each badge is a circular DARK PURPLE disk outlined in a simple solid bright yellow gold rim and dark purple outer border, no shine or decoration. In each center one giant perfectly clear thick white pixel numeral filling the disk. Only one digit each. TOP ROW: badge 1, badge 2, badge 3. SECOND ROW: badge 4, badge 5, badge 6. THIRD ROW: badge 7, badge 8, badge 9. BOTTOM ROW: a round bright green gamepad button containing just a big bold white capital B, a little golden parchment treasure map with a bold red X, then a single rounded golden yellow leftwards return arrow that curls back. Avoid any other text, icons, writing or extras. All icons large and readable at a tiny size.\nBold pixel-perfect Game Boy Advance pixel art, chunky edges and very little detail.  No scene. Solid perfectly flat bright cyan #00ffff background everywhere. One sprite centered in each equal invisible cell, generous padding, no shadows or grid lines. Sharp square pixel steps throughout.",
+  "refs": [],
+  "model": "OpenAI built-in imagegen",
+  "sheet": "journey.png",
+  "colors": 32,
+  "tol": 85,
+  "merge": 2,
+  "dark": 1.1,
+  "ink": [
+    32,
+    19,
+    46
+  ],
+  "cols": 3,
+  "rows": 4,
+  "names": [
+    "level-1",
+    "level-2",
+    "level-3",
+    "level-4",
+    "level-5",
+    "level-6",
+    "level-7",
+    "level-8",
+    "level-9",
+    "back-button",
+    "map",
+    "return"
+  ],
+  "height": {
+    "default": 21,
+    "map": 22,
+    "back-button": 20
+  }
+}

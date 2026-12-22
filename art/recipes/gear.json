@@ -1,0 +1,55 @@
+{
+  "prompt": "Square game item sprite sheet of 12 objects, EXACTLY FOUR COLUMNS and THREE ROWS. Read left to right. Row one: (1) extremely narrow tall rectangular golden wood gate panel with ONE red and white circular archery bullseye painted on it, 4x tall as wide; (2) tall gray masonry column with gray crenellations at top, twice tall as wide; (3) single broken plank of orange wood; (4) fluffy cream impact dust puff. Row two: (1) a simple vertical wooden toy bow curved like right parenthesis with string drawn back to left, NO arrow; (2) one long skinny horizontal toy arrow pointing right with round white padded tip and red feather fletching; (3) a gray round pebble; (4) one plain bright white solid round dot. Row three: (1) chunky yellow golden right arrow icon like the reference power meter; (2) identical rightward arrow icon but dark purple; (3) wooden square sign with green play triangle symbol pointing RIGHT; (4) wood square sign with a small red roof house symbol. No people.\nChunky 16-bit pixel art for a young children's game, Game Boy Advance style. Bright, round, friendly and funny. Clean dark outlines, simple readable shapes, limited color palette, large characters, plain uncluttered background behind the action. No text, no realistic weapons, nothing scary. Use the reference only for sprite style and character design. No scene. Solid perfectly flat bright cyan #00ffff background everywhere. One sprite centered in each equal invisible cell, generous padding, no shadows or grid lines. Sharp square pixel steps throughout.",
+  "refs": [
+    "art/reference/level-6-v4.png"
+  ],
+  "model": "OpenAI built-in imagegen",
+  "sheet": "gear.png",
+  "colors": 32,
+  "tol": 85,
+  "ink": [
+    32,
+    19,
+    46
+  ],
+  "cols": 4,
+  "rows": 3,
+  "names": [
+    "wood",
+    "stone",
+    "plank",
+    "dust",
+    "bow",
+    "arrow",
+    "rock",
+    "dot",
+    "lit",
+    "dark",
+    "pause-play",
+    "pause-exit"
+  ],
+  "height": {
+    "wood": 80,
+    "stone": 60,
+    "plank": 21,
+    "dust": 11,
+    "bow": 29,
+    "arrow": 6,
+    "rock": 8,
+    "dot": 3,
+    "lit": 12,
+    "dark": 12,
+    "default": 42
+  },
+  "flat": [
+    "wood",
+    "stone",
+    "pause",
+    "plank",
+    "bow"
+  ],
+  "plain": [
+    "dot",
+    "arrow"
+  ]
+}

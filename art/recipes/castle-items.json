@@ -1,0 +1,56 @@
+{
+  "prompt": "Square sprite sheet, 4 columns x 4 rows, EXACTLY 16 separate unconnected ICONS centered one per cell, no characters. \nRow one: 1 round gold bordered teal badge displaying a flying winged arrow with speed lines; 2 round gold bordered bright orange badge with hammer smashing stone; 3 round gold bordered violet badge with THREE white arrows fanning upwards; 4 a bright star sparkle yellow.\nRow two: 1 single long white feathered gold toy arrow pointing right; 2 single thick orange blunt hammerheaded toy arrow pointing right; 3 purple magic toy arrow pointing right; 4 small gold crown with three points inset rubies.\nRow three: 1 tall stack of two bright wooden barrels with a single bold red and white bullseye; 2 the same stack cracked by a big black fracture; 3 long horizontal wooden roof beam marked with three red and white targets across its width; 4 identical roof with bold black cracks.\nRow four: 1 a gray stone pillar of bricks with one spectacular orange jagged crack from top to bottom; 2 a small round silver and purple knight's shield with gold trim; 3 chunky gray stone wall rectangle of neutral gray brickwork; 4 long thin gray stone balcony ledge.\nChunky 16-bit pixel art for a young children's game, Game Boy Advance style. Bright, round, friendly and funny. Clean dark outlines, simple readable shapes, limited color palette, large characters, plain uncluttered background behind the action. No text, no realistic weapons, nothing scary. Use the reference only for sprite style and character design. No scene. Solid perfectly flat bright cyan #00ffff background everywhere. One sprite centered in each equal invisible cell, generous padding, no shadows or grid lines. Sharp square pixel steps throughout.",
+  "refs": [
+    "art/reference/level-6-v4.png"
+  ],
+  "model": "OpenAI built-in imagegen",
+  "sheet": "castle-items.png",
+  "colors": 32,
+  "tol": 85,
+  "ink": [
+    32,
+    19,
+    46
+  ],
+  "cols": 4,
+  "rows": 4,
+  "names": [
+    "range",
+    "breaker",
+    "triple",
+    "spark",
+    "range-shot",
+    "breaker-shot",
+    "triple-shot",
+    "crown",
+    "barrel",
+    "barrel-cracked",
+    "roof",
+    "roof-cracked",
+    "masonry",
+    "shield",
+    "wall",
+    "ledge"
+  ],
+  "flat": [
+    "barrel",
+    "roof",
+    "wall",
+    "ledge",
+    "masonry"
+  ],
+  "height": {
+    "default": 27,
+    "range-shot": 7,
+    "breaker-shot": 8,
+    "triple-shot": 7,
+    "spark": 9,
+    "crown": 14,
+    "barrel": 54,
+    "roof": 19,
+    "masonry": 55,
+    "shield": 22,
+    "wall": 56,
+    "ledge": 12
+  }
+}

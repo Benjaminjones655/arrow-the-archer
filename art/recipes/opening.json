@@ -1,0 +1,24 @@
+{
+  "prompt": "Full-bleed single landscape 3:2 storybook cutscene in crisp chunky pixel art. Use the character references, NOT a sprite sheet. Show the adventure beginning. At left in foreground, close up rear 3/4 view of our blond little Arrow in a green cap with red feather, and his blue capped orange fox with yellow feather and fluffy white-tipped tail, both in tunics, staring in astonishment to the right. Arrow points across a sunlit rolling green meadow where a parade of three comical short knights in charcoal purple armor with oversized hinged slotted grille helmets showing only eyes, are sneaking out of their distant purple castle on a winding sandy path. One in middle distance is stepping on a flower, one is carrying a pile of apples. Sunny blue sky clouds and trees at edges. Make characters BIG and readable. No overlay, HUD, labels, weapons, or logo.\nChunky 16-bit pixel art for a young children's game, Game Boy Advance style. Bright, round, friendly and funny. Clean dark outlines, simple readable shapes, limited color palette, large characters, plain uncluttered background behind the action. No text, no realistic weapons, nothing scary.",
+  "refs": [
+    "art/src/heroes.png",
+    "art/src/knights.png",
+    "art/reference/level-6-v4.png"
+  ],
+  "model": "OpenAI built-in imagegen",
+  "sheet": "opening.png",
+  "colors": 32,
+  "tol": 85,
+  "ink": [
+    32,
+    19,
+    46
+  ],
+  "out": "art/opening.png",
+  "col": 0,
+  "row": 0,
+  "floor": 0.8166666666666667,
+  "grid": 1,
+  "width": 360,
+  "height": 240
+}

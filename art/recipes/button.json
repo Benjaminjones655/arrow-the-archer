@@ -1,0 +1,21 @@
+{
+  "prompt": "Generate one small icon for the control prompt, square frame, just one round bright red arcade controller button with shiny rounded rim, thick dark purple pixel outline and chunky white capital letter \"A\" as its only glyph centered on the button. The A glyph is the only exception to no text. Plain cyan background, no other elements.\nChunky 16-bit pixel art for a young children's game, Game Boy Advance style. Bright, round, friendly and funny. Clean dark outlines, simple readable shapes, limited color palette, large characters, plain uncluttered background behind the action. No text, no realistic weapons, nothing scary. Use the reference only for sprite style and character design. No scene. Solid perfectly flat bright cyan #00ffff background everywhere. One sprite centered in each equal invisible cell, generous padding, no shadows or grid lines. Sharp square pixel steps throughout.",
+  "refs": [
+    "art/reference/level-6-v4.png"
+  ],
+  "model": "OpenAI built-in imagegen",
+  "sheet": "button.png",
+  "colors": 32,
+  "tol": 85,
+  "ink": [
+    32,
+    19,
+    46
+  ],
+  "names": [
+    "button"
+  ],
+  "height": 19,
+  "cols": 1,
+  "rows": 1
+}

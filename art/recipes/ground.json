@@ -1,0 +1,23 @@
+{
+  "prompt": "Paint a 1440 by 960 3:2 pixel-art game BACKGROUND ONLY. First picture is exact layout, position the top of bright green grassy platform at exactly 81.7 percent down the canvas. All outlined boxes are reserved for gameplay so erase their outlines and paint only continuous plain scenery through them. Image two is style reference ONLY. Recreate its wonderful sunset in horizontal steps of purple through warm peach with tiny stars, flat pink clouds, distant rolling purple hills, dark muted blue bushes and small distant castle high on the far right. Beautiful detailed grassy platform with chunky earth bricks below. Frame with leafy boughs at top corners and little orange burning torches on the extreme left and right edges. Keep middle wide open. NO characters, NO objects on the path, NO pillar, NO walls, NO gate, NO target, NO icons, NO white boxes.\nChunky 16-bit pixel art for a young children's game, Game Boy Advance style. Bright, round, friendly and funny. Clean dark outlines, simple readable shapes, limited color palette, large characters, plain uncluttered background behind the action. No text, no realistic weapons, nothing scary.",
+  "refs": [
+    "art/src/ground-block.png",
+    "art/reference/level-6-v4.png"
+  ],
+  "model": "OpenAI built-in imagegen",
+  "sheet": "ground.png",
+  "colors": 32,
+  "tol": 85,
+  "ink": [
+    32,
+    19,
+    46
+  ],
+  "out": "art/ground.png",
+  "width": 360,
+  "height": 240,
+  "col": 0,
+  "row": 0,
+  "floor": 0.869140625,
+  "grid": 1
+}

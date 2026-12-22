@@ -1,0 +1,22 @@
+{
+  "prompt": "Wide landscape isolated retro video game title logo sprite, exact words \"Arrow the Archer\". Beautiful chunky pixel display lettering, legible playful fantasy woodland theme, rich honey yellow to gold shading with bright cream highlight and deep purple-brown very thick extruded outline around every letter. \"Arrow\" on top, \"Archer\" underneath and small word \"the\" in cream on a green ribbon nestled between the two. A jaunty red feather sticks from the upper left. A fletched toy arrow underlines the bottom word. Compact composition, readable small, no characters or scene. Only lettering is \"Arrow the Archer\".\nChunky 16-bit pixel art for a young children's game, Game Boy Advance style. Bright, round, friendly and funny. Clean dark outlines, simple readable shapes, limited color palette, large characters, plain uncluttered background behind the action. Only the specified lettering, no realistic weapons, nothing scary. Use the reference only for sprite style and character design. No scene. Solid perfectly flat bright cyan #00ffff background everywhere. One sprite centered in each equal invisible cell, generous padding, no shadows or grid lines. Sharp square pixel steps throughout.",
+  "refs": [
+    "art/src/heroes.png",
+    "art/reference/level-6-v4.png"
+  ],
+  "model": "OpenAI built-in imagegen",
+  "sheet": "logo.png",
+  "colors": 40,
+  "tol": 85,
+  "ink": [
+    32,
+    19,
+    46
+  ],
+  "cols": 1,
+  "rows": 1,
+  "names": [
+    "logo"
+  ],
+  "height": 84
+}

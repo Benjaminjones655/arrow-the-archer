@@ -1,0 +1,27 @@
+{
+  "prompt": "Make a 3:2 landscape game UI sprite sheet with precisely TWO buttons, one ABOVE the other, ONE COLUMN, TWO ROWS. Each is a wide rounded horizontal rectangular friendly honey golden carved wooden plaque with bolted corners, thick dark outline and a warm light central field. Plaques are identical dimensions, 2.6x wider than tall. Center of TOP plaque: just ONE happy large head-and-shoulders portrait of the green capped blond human boy Archer from reference with red feather, smiling at us. Center of BOTTOM plaque: TWO big smiling head-and-shoulders portraits side by side, the same boy on the left and his blue-eyed orange fox friend with blue cap and yellow feather on the right. Ensure both plaques are distinct from each other, legible silhouettes, chunky pixels. Absolutely no text, glyphs, numbers, arrows or buttons inside the plaques.\nChunky 16-bit pixel art for a young children's game, Game Boy Advance style. Bright, round, friendly and funny. Clean dark outlines, simple readable shapes, limited color palette, large characters, plain uncluttered background behind the action. Only the specified lettering, no realistic weapons, nothing scary. Use the reference only for sprite style and character design. No scene. Solid perfectly flat bright cyan #00ffff background everywhere. One sprite centered in each equal invisible cell, generous padding, no shadows or grid lines. Sharp square pixel steps throughout.",
+  "refs": [
+    "art/src/heroes.png",
+    "art/reference/level-6-v4.png"
+  ],
+  "model": "OpenAI built-in imagegen",
+  "sheet": "choose.png",
+  "colors": 32,
+  "tol": 85,
+  "ink": [
+    32,
+    19,
+    46
+  ],
+  "cols": 1,
+  "rows": 2,
+  "names": [
+    "solo",
+    "team"
+  ],
+  "height": 57,
+  "flat": [
+    "solo",
+    "team"
+  ]
+}

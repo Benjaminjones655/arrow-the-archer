@@ -1,0 +1,29 @@
+{
+  "prompt": "Paint a sprite sheet of FOUR separate 3:2 landscape platform game BACKGROUNDS in a perfectly aligned 2 by 2 grid. Full 3:2 canvas. No dividing lines, spaces, frames or gutters. First reference is the exact layout of all four, follow its bands. Every white box marks where a sprite goes later: ERASE these boxes and leave plain continuous background there. In each quadrant, ground top is exactly 81.7 percent down the cell, perfectly straight thin horizontal platform edge with detailed cutaway earth or stone blocks below. Side view. Second reference is ONLY for style. No characters, gates, foreground obstacles, boxes, numbers, text, UI, arrows or targets. Huge open center area for flying arrows. Pure square retro pixel art. Top left: outside a fairytale castle at sunset, peach-pink sky, distant purple towers and waving banners, hills, grassy platform over brown bricks. Top right: interior purple castle courtyard under starry violet sky, crescent moon, parapet along bottom, burning sconces only on far edges, purple stone floor blocks. Bottom left: inside a cozy dark purple castle hall with tall blue arched windows, little sleepy bat tucked in a corner, gold torchlight at left and right edges, clean plain muted violet center, mauve floor. Bottom right: regal throne room, deep purple brick back wall with draped rich crimson and gold-trimmed curtains at top corners, elegant gold crown motif above throne, warm fiery torch sconces at edges, horizontal red carpet platform over stone with gold accents. Keep middle clear.\nChunky 16-bit pixel art for a young children's game, Game Boy Advance style. Bright, round, friendly and funny. Clean dark outlines, simple readable shapes, limited color palette, large characters, plain uncluttered background behind the action. No text, no realistic weapons, nothing scary.",
+  "refs": [
+    "art/src/castle-block.png",
+    "art/reference/level-6-v4.png"
+  ],
+  "model": "OpenAI built-in imagegen",
+  "sheet": "castle.png",
+  "colors": 32,
+  "tol": 85,
+  "ink": [
+    32,
+    19,
+    46
+  ],
+  "screens": [
+    "rampart",
+    "courtyard",
+    "hall",
+    "throne"
+  ],
+  "out": "art/courtyard.png",
+  "col": 1,
+  "row": 0,
+  "floor": 0.835,
+  "grid": 2,
+  "width": 360,
+  "height": 240
+}

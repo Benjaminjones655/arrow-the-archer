@@ -1,0 +1,29 @@
+{
+  "prompt": "Paint a sprite sheet of FOUR separate 3:2 landscape platform game BACKGROUNDS in a perfectly aligned 2 by 2 grid. Full 3:2 canvas. No dividing lines, spaces, frames or gutters. First reference is the exact layout of all four, follow its bands. Every white box marks where a sprite goes later: ERASE these boxes and leave plain continuous background there. In each quadrant, ground top is exactly 81.7 percent down the cell, perfectly straight thin horizontal platform edge with detailed cutaway earth or stone blocks below. Side view. Second reference is ONLY for style. No characters, gates, foreground obstacles, boxes, numbers, text, UI, arrows or targets. Huge open center area for flying arrows. Pure square retro pixel art. Top left: blue summer sky, very puffy ivory clouds, rolling lime green hills, emerald hedge, bright grassy platform rim dotted with yellow flowers above rich brown soil. Top right: turquoise sky forest clearing, blue distant mountains, big round apple trees at the far edges of screen, a few daisies. Bottom left: lush green deep forest glade, mighty trees framing both sides of an open soft mint background, sunshine shafts, ferns and tiny red mushrooms at edges. Bottom right: golden sunset behind rich teal forest edge, soft silhouettes of an upcoming distant castle on the right, warm sunbeams, ivy and ancient tree on left edge.\nChunky 16-bit pixel art for a young children's game, Game Boy Advance style. Bright, round, friendly and funny. Clean dark outlines, simple readable shapes, limited color palette, large characters, plain uncluttered background behind the action. No text, no realistic weapons, nothing scary.",
+  "refs": [
+    "art/src/woods-block.png",
+    "art/reference/level-6-v4.png"
+  ],
+  "model": "OpenAI built-in imagegen",
+  "sheet": "woods.png",
+  "colors": 32,
+  "tol": 85,
+  "ink": [
+    32,
+    19,
+    46
+  ],
+  "screens": [
+    "hills",
+    "clearing",
+    "wall",
+    "edge"
+  ],
+  "out": "art/clearing.png",
+  "col": 1,
+  "row": 0,
+  "floor": 0.764,
+  "grid": 2,
+  "width": 360,
+  "height": 240
+}

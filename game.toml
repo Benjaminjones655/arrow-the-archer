@@ -1,0 +1,7 @@
+id = "arrow-the-archer"
+title = "Arrow the Archer"
+canvas = [360, 240]
+
+[listing]
+tagline = "Send the silly knights home with a well-aimed arrow."
+teaches = "Changing one thing and observing the result"

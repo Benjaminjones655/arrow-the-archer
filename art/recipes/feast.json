@@ -1,0 +1,24 @@
+{
+  "prompt": "Full-bleed single landscape 3:2 storybook ending cutscene in crisp chunky pixel art. No sprite sheet. Joyful banquet of friends in a torchlit purple castle with festive pennants and glitter. BIG readable characters designed like references. Green-capped dirty blond Arrow with red feather on left and blue-capped blue-eyed orange Fox with yellow feather on right, both laughing and raising tankards of apple juice in a toast to a large silly helmeted knight with tiny gold crown at center. A long festive dinner table of pie, grapes, roast chicken and bread. In front two little knights gleefully dancing on the floor wearing the comically oversized dark purple hinged visor helmets with eyes peeking through, white shirts and heart patterned boxer shorts, brown boots. Big bold pixels. No overlays, labels, logo, arrows or weapons.\nChunky 16-bit pixel art for a young children's game, Game Boy Advance style. Bright, round, friendly and funny. Clean dark outlines, simple readable shapes, limited color palette, large characters, plain uncluttered background behind the action. No text, no realistic weapons, nothing scary.",
+  "refs": [
+    "art/src/heroes.png",
+    "art/src/knights.png",
+    "art/reference/level-6-v4.png"
+  ],
+  "model": "OpenAI built-in imagegen",
+  "sheet": "feast.png",
+  "colors": 32,
+  "tol": 85,
+  "ink": [
+    32,
+    19,
+    46
+  ],
+  "out": "art/feast.png",
+  "col": 0,
+  "row": 0,
+  "floor": 0.8166666666666667,
+  "grid": 1,
+  "width": 360,
+  "height": 240
+}

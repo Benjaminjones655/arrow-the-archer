@@ -1,0 +1,72 @@
+{
+  "prompt": "A square grid 4 columns 4 rows. The entire image consists of these separate, perfectly centered, uppercase alphabet letters. Top row A B C D. Second row E F G I. Third row K L O R. Bottom row T U W X. All 16 in this exact order. No lines or visible grid. The letters are simple monospaced uppercase medium-weight pixel letters. A clean 7 x 9 dot matrix bitmap font designed to teach children how to read, all strokes one pixel in nine wide, LARGE clear open interiors inside B, A, D and R. I with both horizontal bars. Make the G very clear. Letters are flat solid dark violet ink on bright cyan. No outline, no shade, no effects.\nSharp chunky pixel font. Use the reference only for sprite style and character design. No scene. Solid perfectly flat bright cyan #00ffff background everywhere. One sprite centered in each equal invisible cell, generous padding, no shadows or grid lines. Sharp square pixel steps throughout.",
+  "refs": [
+    "art/reference/level-6-v4.png"
+  ],
+  "model": "OpenAI built-in imagegen",
+  "sheet": "alphabet.png",
+  "colors": 2,
+  "tol": 85,
+  "ink": [
+    32,
+    19,
+    46
+  ],
+  "cols": 4,
+  "rows": 4,
+  "names": [
+    "type-A",
+    "type-B",
+    "type-C",
+    "type-D",
+    "type-E",
+    "type-F",
+    "type-G",
+    "type-I",
+    "type-K",
+    "type-L",
+    "type-O",
+    "type-R",
+    "type-T",
+    "type-U",
+    "type-W",
+    "type-X"
+  ],
+  "height": 15,
+  "plain": [
+    "type-A",
+    "type-B",
+    "type-C",
+    "type-D",
+    "type-E",
+    "type-F",
+    "type-G",
+    "type-I",
+    "type-K",
+    "type-L",
+    "type-O",
+    "type-R",
+    "type-T",
+    "type-U",
+    "type-W",
+    "type-X"
+  ],
+  "flat": [
+    "type-A",
+    "type-B",
+    "type-C",
+    "type-D",
+    "type-E",
+    "type-F",
+    "type-G",
+    "type-I",
+    "type-K",
+    "type-L",
+    "type-O",
+    "type-R",
+    "type-T",
+    "type-U",
+    "type-W",
+    "type-X"
+  ]
+}

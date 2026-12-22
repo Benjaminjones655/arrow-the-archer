@@ -1,0 +1,32 @@
+{
+  "prompt": "Square sprite sheet, 1 column x 4 rows, FOUR separate extra long thin RECTANGLES positioned at 12.5%, 37.5%, 62.5% and 87.5% down the image. Each bar should be 5 times as wide as tall, centered horizontally and filling 85% of the width.\nTOP: straight horizontal orange wooden beam displaying THREE large simple red white archery bullseyes on it. Bullseye at left, center, right each full height of wood. \nSECOND: identical orange beam with same three bullseyes, but with huge black jagged cracks between targets, badly fractured. \nTHIRD: straight long light gray horizontal stone brick platform with highlights on top. \nBOTTOM: straight long dark gray stone brick platform. No legs. No other objects or scenery. Chunky thick outlines and very simple flat shapes, must read clearly when shrunk to 64 by 14 pixels.\nChunky 16-bit pixel art for a young children's game, Game Boy Advance style. Bright, round, friendly and funny. Clean dark outlines, simple readable shapes, limited color palette, large characters, plain uncluttered background behind the action. No text, no realistic weapons, nothing scary. Use the reference only for sprite style and character design. No scene. Solid perfectly flat bright cyan #00ffff background everywhere. One sprite centered in each equal invisible cell, generous padding, no shadows or grid lines. Sharp square pixel steps throughout.",
+  "refs": [
+    "art/reference/level-6-v4.png"
+  ],
+  "model": "OpenAI built-in imagegen",
+  "sheet": "beams.png",
+  "colors": 32,
+  "tol": 85,
+  "ink": [
+    32,
+    19,
+    46
+  ],
+  "cols": 1,
+  "rows": 4,
+  "names": [
+    "beam",
+    "beam-cracked",
+    "shelf",
+    "bricks"
+  ],
+  "height": {
+    "default": 16
+  },
+  "flat": [
+    "beam",
+    "beam-cracked",
+    "shelf",
+    "bricks"
+  ]
+}

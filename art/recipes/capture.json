@@ -1,0 +1,23 @@
+{
+  "prompt": "New full-bleed landscape 3:2 story cutscene, the first picture is the scene to adapt. Keep the blond little archer in green cap with red feather looking shocked and pointing, and his orange fox friend in blue at left foreground. Change the story: the naughty knights have captured the woodland animals! On the right put a big clear wooden wheeled cart with a locked iron cage with few widely spaced bars and a big golden padlock. Inside the cage are a cute kitten, a puppy and a little brown bear cub, faces clearly visible. One of the dark little purple knights with an oversized hinged slotted visor pushes the cart toward their distant purple castle. A second knight holds up ONE large sparkling gold key. Very readable composition with bright blue sky, sunny meadow, saturated cheerful colors. No lettering or icons.\nChunky 16-bit pixel art for a young children's game, Game Boy Advance style. Bright, round, friendly and funny. Clean dark outlines, simple readable shapes, limited color palette, large characters, plain uncluttered background behind the action. No text, no realistic weapons, nothing scary.",
+  "refs": [
+    "art/src/opening.png",
+    "art/reference/level-6-v4.png"
+  ],
+  "model": "OpenAI built-in imagegen",
+  "sheet": "capture.png",
+  "colors": 32,
+  "tol": 85,
+  "ink": [
+    32,
+    19,
+    46
+  ],
+  "out": "art/capture.png",
+  "col": 0,
+  "row": 0,
+  "floor": 0.8166666666666667,
+  "grid": 1,
+  "width": 360,
+  "height": 240
+}
