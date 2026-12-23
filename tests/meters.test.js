@@ -106,9 +106,8 @@ test('labels clear the bar and degree readout, and stars and captives use larger
   }
   assert.ok(METERS.powerY+size('power-label')[1] < METERS.angleY)
   for (const star of ['earned','empty']) assert.ok(size(star)[1]>=17)
-  for (const {word} of CONTENT) {
-    const animal = word.toLowerCase()
-    const [w,h] = size('captive-'+animal)
+  for (const {word,animal} of CONTENT) {
+    const [w,h] = size('captive-'+word.toLowerCase())
     assert.ok(h > size(animal)[1] && w <= 36 && h <= 36)
   }
 })

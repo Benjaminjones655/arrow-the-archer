@@ -1,5 +1,5 @@
 # Arrow the Archer
-Store ID `arrow-the-archer`. See PITCH.md for the complete design and level table.
+Store ID `arrow-the-archer`. See PITCH.md for the original nine-room plan.
 
 “Change one thing, see what happens, try again.” From Worms we keep arcing shots, breakable cover and funny turns. The player never walks, races a clock or loses health.
 
@@ -27,11 +27,13 @@ Each save slot keeps the room and the last shot's inputs and obstacles. Replayin
 
 Version 5 saves reconstruct the last shot in room 5 with the old OWL positions. In the current layout, five opening shots can hit O before W. One route uses 70° at three bars for O, 55° at full draw for W and 40° at three bars for L.
 
+Format 7 continues completed format 6 saves at room 10. A restarted run retains its original nine replay choices. Press B during flight to fast-forward that shot only. This skips the spoken recap if the shot completes the word.
+
 B opens the level map from the archer selector, aiming or the feast. A confirms the highlighted room. Each mode unlocks rooms independently. Replays use a temporary room and return to the saved campaign on completion. After the feast, starting a fresh run keeps all rooms unlocked in that mode.
 
 ## Spelling rescues
 
-The animal portrait and empty slots form the prompt. Each key has a 32-pixel head with a 15-pixel capital letter. The centers are at least 47 pixels apart. In room 3, B and U sit at different heights in front of the wall and G is on the far side. The five three-letter words lead into four four-letter words. Every word uses distinct letters. The order of entries in the level’s key array is the spelling order. A collected prefix removes those keys from the arrow path.
+The animal portrait and empty slots form the prompt. Each key has a 32-pixel head with a 15-pixel capital letter. The centers are at least 47 pixels apart. In room 3, B and U sit at different heights in front of the wall and G is on the far side. Rooms 10–11 introduce an extra key with **FOX** and **HEN**. Rooms 12–15 add **FISH, WOLF, HARE** and **LAMB**. Rooms 16–20 feature **SNAIL, MOUSE, HORSE, ROBIN** and **TIGER**. Listen for the animal’s name when you enter these rooms. One or two spare letters can send your keys back. They disappear once you rescue the animal. Every word uses distinct letters. The order of entries in the level’s key array is the spelling order, followed by any spare letters. A collected prefix removes those keys from the arrow path.
 
 A correct key travels to the next slot. An out-of-order key bounces off that slot and all collected letters fly back. A reset leaves the knight and obstacle progress intact. A volley counts the earliest key contact once, so a side arrow cannot erase a letter from the same volley. Regular misses preserve the word. When the last knight has left there is no rock throw.
 
@@ -49,8 +51,8 @@ Shoot each badge to change every remaining arrow in that room. A badge flies to 
 
 ## Sound
 
-The 15 letter names and nine animal names in `audio/speech/` are local English WAV clips made with [Piper's LJ Speech voice](https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_US/ljspeech/high). The first key struck in a shot speaks even on a spelling mistake. Completing the word triggers a second reading of the letters followed by the animal name. The tile animation and voice cues share the timing in `src/reading.js`, including extra time for W.
+The 20 letter names and 20 animal names in `audio/speech/` are local English WAV clips made with [Kokoro](https://huggingface.co/hexgrad/Kokoro-82M) using af_heart. The first key struck in a shot speaks even on a spelling mistake. Completing the word triggers a second reading of the letters followed by the animal name. The tile animation and voice cues share the timing in `src/reading.js`, including extra time for W.
 
-The two original area themes share a rising call in 6/8. Through the Greenwood uses flute, fiddle and plucked strings in C major for rooms 1–4. Lanterns at the Gate answers in A minor with low reeds and marching drums for rooms 5–9. The themes last 70 and 80 seconds, respectively. The kit crossfades them at the rampart. The title and feast retain their own music.
+The two original area themes share a rising call in 6/8. Through the Greenwood uses flute, fiddle and plucked strings in C major for rooms 1–4 and 10–16. Lanterns at the Gate answers in A minor with low reeds and marching drums for rooms 5–9 and 17–20. The themes last 70 and 80 seconds, respectively. The kit crossfades them at the rampart. The title and feast retain their own music.
 
 Both themes are local mono MP3s. To rebuild them on macOS with the Swift compiler, NumPy, SciPy and lameenc installed, run `python3 tools/score/themes.py`. The score uses sampled instruments and trims the loop points to whole measures. The shipped game needs only the audio files.

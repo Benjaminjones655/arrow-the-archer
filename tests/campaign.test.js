@@ -65,14 +65,16 @@ test('the introductory rooms teach one control at a time and require both teamma
   }
 })
 
-test('no normal arrow can skip the last three puzzles, even with all other knights gone and extra help', () => {
+test('no normal arrow can skip the power-up puzzles, even with all other knights gone and extra help', () => {
   for (const row of CONTENT.filter(r=>r.upgrade)) {
     for (const misses of [0,3]) {
-      const gone = row.masonry ? [0,1,'wood'] : [0,1]
+      const last = row.knights.length-1
+      const gone = row.knights.slice(0,last).map((_,i)=>i)
+      if (row.masonry) gone.push('wood')
       const start = { ...rescued(row.id),gone,misses }
       for (const g of settings(start)) {
         const after = resolve(g,launch(g))
-        assert.ok(!after.gone.includes(2),row.id)
+        assert.ok(!after.gone.includes(last),row.id)
         assert.ok(!after.gone.includes('masonry'))
         if (row.guard === 'roof') assert.ok(!after.gone.includes('wood'))
         assert.deepEqual(after.cracked,[])
@@ -157,7 +159,7 @@ for (const team of [false,true]) {
       const g = state.play
       if (g.phase === 'flight' && previous !== 'flight') {
         rooms.add(g.row)
-        assert.equal(state.track,byId[g.row].number<=4 ? 'forest' : 'castle')
+        assert.equal(state.track,byId[g.row].music)
         if (team && lastShooter !== null) assert.notEqual(lastShooter,g.fox)
         lastShooter = g.fox
       }

@@ -33,7 +33,7 @@ async function campaign (team) {
     await page.keyboard.press('z')
     const rooms = new Set()
     const rescued = new Set()
-    const deadline = Date.now() + 310000
+    const deadline = Date.now() + 600000
     while (Date.now() < deadline) {
       const state = await page.evaluate(() => {
         const { screen, paused, play, ended } = game.state
@@ -61,7 +61,7 @@ async function campaign (team) {
     assert.deepEqual([...rooms], CONTENT.map(c => c.id))
     assert.deepEqual([...rescued], CONTENT.map(c => c.word))
     assert.deepEqual([...problems, ...final.errors], [])
-    assert.deepEqual(final.spoken, CONTENT.flatMap(({ word }) => [...word, ...word, word]))
+    assert.deepEqual(final.spoken, CONTENT.flatMap(({ word, decoys }) => [...(decoys ? [word] : []), ...word, ...word, word]))
     console.log(mode, 'passed offline')
   } finally {
     await browser.close()

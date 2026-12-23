@@ -1,0 +1,10 @@
+{
+  "prompt": "Beautiful chunky 16-bit pixel art fantasy children's archery game. A vertical sheet of TWO landscape side-view platformer castle backgrounds, exactly one above the other, touching edge-to-edge, no gutter or border or dividing lines. Each half is a full 3:2 horizontal shot; overall image ratio 3:4 portrait. BOTH halves have a perfectly level horizontal dark stone brick floor with a thin bright golden edge, at 81 percent down that half (at y=40% and y=90% of the whole sheet). Floor is 19% of the cell height. Very sparse open center, distant castle background, detailed glowing sides, space for gameplay. Top: castle cloister at moonrise, cozy blue and teal arches, thin stone pillars, view of moon over distant indigo rooftops, small warm sconces only at far edges. Bottom: majestic final sun palace in warm orange sunset, red silk curtains and small golden hanging banners at outer edges, distant crimson towers beyond a huge arch, brass details, magenta shadows. Beautiful stylized light and atmospheric depth, vivid saturated hues, simple chunky pixel clusters. No furniture, platforms, obstacles, characters, people, animals, objects on floors, words or UI.",
+  "refs": [],
+  "model": "OpenAI built-in imagegen",
+  "sheet": "keep.png",
+  "screens": [
+    "cloister",
+    "palace"
+  ]
+}

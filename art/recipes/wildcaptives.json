@@ -1,0 +1,35 @@
+{
+  "prompt": "A delightful pixel art sprite sheet, landscape 4:3 format. EXACTLY FOUR columns and THREE rows in perfectly regular invisible grid, 12 separate little woodland creatures, one centered per cell. No lines, labels, letters, or numbers. SOLID perfectly flat bright cyan #00FFFF background, no shadows. All are adorable baby animals in a 16-bit children's fantasy adventure handheld game. Very clear silhouettes, HUGE heads, round shiny eyes, small bodies, facing left in 3/4 view. Bright saturated color, chunky square pixels, dark purple outline, strong contrast and minimal detail to read when 30 pixels tall. No accessories. Top row from left: orange bushy tailed red FOX with white tip, round white HEN red comb yellow beak, yellow gold FISH with orange fins, grey WOLF with pointed ears. Second row from left: tan brown HARE with two very long upright ears, fluffy white LAMB black face, green SNAIL with orange spiral shell and eye stalks, tiny grey MOUSE pink round ears thin tail. Third row from left: brown HORSE black mane, red breasted ROBIN bird with brown wings, orange TIGER cub with black stripes, pink PIG. Equal generous cyan padding around every creature. Clean professional game sprites.",
+  "refs": [],
+  "model": "OpenAI built-in imagegen",
+  "sheet": "wildlife.png",
+  "colors": 32,
+  "tol": 85,
+  "ink": [
+    32,
+    19,
+    46
+  ],
+  "cols": 4,
+  "rows": 3,
+  "names": [
+    "captive-fox",
+    "captive-hen",
+    "captive-fish",
+    "captive-wolf",
+    "captive-hare",
+    "captive-lamb",
+    "captive-snail",
+    "captive-mouse",
+    "captive-horse",
+    "captive-robin",
+    "captive-tiger",
+    "-"
+  ],
+  "height": {
+    "default": 34,
+    "captive-fish": 30,
+    "captive-snail": 30,
+    "captive-lamb": 32
+  }
+}

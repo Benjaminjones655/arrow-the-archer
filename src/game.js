@@ -2,8 +2,8 @@ import { CONTENT, byId } from './content.js'
 import { launch } from './flight.js'
 import { speech, readback } from './reading.js'
 
-export const VERSION = '0.1.0'
-export const SAVE_VERSION = 6
+export const VERSION = '0.2.0'
+export const SAVE_VERSION = 7
 export const BONK_MS = 450
 export const missDuration = shot => Math.min(BONK_MS + 660, 1960 - shot.duration)
 const slot = (index = 0, fox = false) => ({ index, fox, last: null, gate: null })
@@ -135,7 +135,10 @@ export function repair (raw) {
     if (!Number.isInteger(source?.index) || source.index < 0 || source.index > CONTENT.length) continue
     const team = mode === 'team'
     const dest = save[mode] = slot(source.index, team && source.fox === true)
-    if (source.allLevels === true) dest.allLevels = true
+    // A finished nine-room campaign continues at the first new rescue.
+    // If the player already restarted, keep the original rooms replayable.
+    if (source.allLevels && raw.v >= 7) dest.allLevels = true
+    else if (source.originalRooms || source.allLevels) dest.originalRooms = true
     dest.gate = readShot(source.gate, byId.gate, team, raw.v)
     const level = CONTENT[dest.index]
     if (level) dest.last = readShot(source.last, level, team, raw.v)
@@ -174,6 +177,7 @@ export function createRules (kit) {
   let g
   const mode = () => g.team ? 'team' : 'solo'
   function phase (name) {
+    if (name === 'aim') g.fast = false
     g.phase = name
     g.elapsed = g.idle = 0
   }
@@ -190,12 +194,15 @@ export function createRules (kit) {
       g.replay = true
     } else g = initial(kit.save, player)
     if (g.ended) return kit.track('feast')
-    kit.track(byId[g.row].number <= 4 ? 'forest' : 'castle')
+    const level = byId[g.row]
+    kit.track(level.music)
+    // Say the goal up front so a hare can be told from a rabbit.
+    if (level.decoys && !g.letters) kit.sound(speech[level.word])
     if (g.team) kit.sound(g.fox ? 'foxTurn' : 'arrowTurn')
   }
   function openMap () {
     const save = kit.save[mode()]
-    const last = save.allLevels ? CONTENT.length-1 : Math.min(save.index,CONTENT.length-1)
+    const last = save.allLevels ? CONTENT.length-1 : Math.min(Math.max(save.index,save.originalRooms ? 8 : 0),CONTENT.length-1)
     const cursor = g.phase === 'choose' || g.ended ? Math.min(save.index,last) : byId[g.row].number-1
     g.map = { cursor, last, campaign:save.index }
     kit.sound('tilt')
@@ -211,7 +218,7 @@ export function createRules (kit) {
       if (g.phase === 'choose' || g.replay) enter()
       return
     }
-    const next = cursor + ({left:-1,right:1,up:-3,down:3})[button]
+    const next = cursor + ({left:-1,right:1,up:-5,down:5})[button]
     if (next < 0 || next > last) return nope(button)
     g.map.cursor = next
     kit.sound('tilt')
@@ -247,6 +254,7 @@ export function createRules (kit) {
     phase(g.events.length ? 'hit' : 'miss')
   }
   function nextTurn () {
+    g.fast = false
     if (complete(g)) {
       kit.emit({ t: 'done', id: g.row })
       kit.sound('win')
@@ -271,6 +279,12 @@ export function createRules (kit) {
       g.idle = 0
       if (g.map) return mapPress(button)
       if (button === 'b' && ['aim','choose','win'].includes(g.phase)) return openMap()
+      // B during flight fast-forwards just this shot. Keep the ordinary
+      // release and impact path, including the save and handoff.
+      if (button === 'b' && g.phase === 'flight' && !g.fast) {
+        g.fast = true
+        return
+      }
       if (g.phase === 'choose') {
         if (button === 'up' || button === 'down') {
           g.team = !g.team
@@ -311,6 +325,7 @@ export function createRules (kit) {
         g.wobble = Math.max(0, g.wobble-ms)
         return
       }
+      if (g.fast) ms *= 6
       const before = g.elapsed
       g.elapsed += ms
       g.idle += ms
@@ -324,7 +339,8 @@ export function createRules (kit) {
         // A volley may strike a key before its other arrows have landed.
         const { key, duration } = g.shot
         if (key && before < key.at && g.elapsed >= key.at) {
-          kit.sound(speech[byId[g.row].word[key.index]])
+          const level = byId[g.row]
+          kit.sound(speech[(level.word+level.decoys)[key.index]])
         }
         if (g.elapsed >= duration) impact()
       } else if (g.phase === 'miss') {
@@ -335,11 +351,11 @@ export function createRules (kit) {
         if (running && before < 260 && g.elapsed >= 260) kit.sound('giggle')
         const crossed = t => before < t && g.elapsed >= t
         if (g.events.includes('rescue')) {
-          for (const cue of readback(g.letters)) if (crossed(cue.at)) kit.sound(cue.sound)
+          if (!g.fast) for (const cue of readback(g.letters)) if (crossed(cue.at)) kit.sound(cue.sound)
           if (crossed(RESCUE.form)) kit.sound('magic')
           if (crossed(RESCUE.open)) kit.sound('openCage')
           if (crossed(RESCUE.join)) kit.sound('friends')
-          const end = g.letters.length === 4 ? RESCUE.longEnd : RESCUE.end
+          const end = Math.max(RESCUE.end, RESCUE.longEnd+(g.letters.length-4)*570)
           if (g.elapsed >= end) nextTurn()
         } else {
           const reset = g.events.includes('reset')

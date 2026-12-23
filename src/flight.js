@@ -120,7 +120,7 @@ function trace (g, speed, radians, prior) {
   if (level.masonry) check('masonry', level.masonry)
   if (level.pickup) check('pickup', prior?.pickup ?? level.pickup)
   // The solid round head and the narrower stem both catch an arrow.
-  const keys = prior?.keys ?? level.keys
+  const keys = prior?.keys ?? (g.letters === level.word ? [] : level.keys)
   const radius = prior?.small ? 10 : 13
   for (let i = g.letters.length; i < keys.length; i++) {
     const [x,y] = keys[i]

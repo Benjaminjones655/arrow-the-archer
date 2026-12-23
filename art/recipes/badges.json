@@ -1,0 +1,43 @@
+{
+  "prompt": "Pixel-art game map badges. Landscape sprite sheet EXACTLY FOUR columns and THREE rows of 12 separate equally sized icons perfectly centered on a strict invisible grid. Top row: 10, 11, 12, 13. Second row: 14, 15, 16, 17. Bottom row: 18, 19, 20, a gold five-point star. Each number badge a horizontal rounded rectangle with dark purple center, solid bright yellow gold rim, dark purple outer edge. Huge clean bold legible white pixel numbers centered in each. Only the indicated two digits in each. No other lettering or decorations. Very chunky simple 16 bit pixel art. No grid lines, no gradients, no shadows. Strictly solid flat cyan #00ffff background. Generous cyan separation between badges.",
+  "refs": [],
+  "model": "OpenAI built-in imagegen",
+  "sheet": "badges.png",
+  "colors": 32,
+  "tol": 85,
+  "ink": [
+    32,
+    19,
+    46
+  ],
+  "cols": 4,
+  "rows": 3,
+  "names": [
+    "level-10",
+    "level-11",
+    "level-12",
+    "level-13",
+    "level-14",
+    "level-15",
+    "level-16",
+    "level-17",
+    "level-18",
+    "level-19",
+    "level-20",
+    "-"
+  ],
+  "height": 21,
+  "flat": [
+    "level-10",
+    "level-11",
+    "level-12",
+    "level-13",
+    "level-14",
+    "level-15",
+    "level-16",
+    "level-17",
+    "level-18",
+    "level-19",
+    "level-20"
+  ]
+}

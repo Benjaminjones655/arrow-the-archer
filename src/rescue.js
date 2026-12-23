@@ -20,11 +20,13 @@ export function rescueScene (g,level,sprite,fit,time) {
   const free = letters === word
   const rescue = collecting && free
   const animal = word.toLowerCase()
-  const slotX = i => 210 + (i-(word.length-1)/2)*25
+  const friend = level.animal
+  const characters = word+level.decoys
+  const slotX = i => (word.length===5 ? 222 : 210) + (i-(word.length-1)/2)*25
   const slotY = 22
   const speaking = rescue && readback(word).find(cue => ms >= cue.at && ms < cue.at+450)
-  sprite(animal,slotX(0)-25,slotY,0,-1,1)
-  const glyph = (i,x,y) => sprite('type-'+word[i],x,y)
+  sprite(friend,slotX(0)-25,slotY,0,-1,1)
+  const glyph = (i,x,y) => sprite('type-'+characters[i],x,y)
   function key (i,x,y) {
     sprite('letter-key',x,y+6)
     glyph(i,x,y)
@@ -32,7 +34,7 @@ export function rescueScene (g,level,sprite,fit,time) {
   const enter = tween(ms,0,wrong ? 310 : RESCUE.slot)
   const back = wrong ? tween(ms,510,940) : 0
   const shake = wrong && ms>=310 && ms<510 ? 3*Math.sin(ms/20) : 0
-  for (let i=0; i<keys.length; i++) {
+  for (let i=0; i<word.length; i++) {
     const slot = slotX(i)
     const filled = i < (collecting ? previous : letters.length)
     const newTile = collecting && i === previous && !wrong && enter === 1
@@ -53,6 +55,14 @@ export function rescueScene (g,level,sprite,fit,time) {
     } else if (wrong && i<previous && ms>=510) {
       key(i,blend(slot,x,back),blend(slotY,y,back)-12*arc(back))
     } else if (!filled) key(i,x,y)
+  }
+
+  // Distractors have a key but no slot. They vanish after the rescue and
+  // never obstruct a later shot at a knight or a power-up.
+  if (!free) for (let i=word.length; i<keys.length; i++) {
+    const [x,y] = keys[i]
+    const t = wrong && selected===i ? enter-back : 0
+    key(i,blend(x,slotX(previous),t)+(t ? shake : 0),blend(y,slotY,t)-13*arc(t))
   }
 
   const opening = rescue ? tween(ms,RESCUE.open,RESCUE.escape+80) : 0
@@ -84,7 +94,7 @@ export function rescueScene (g,level,sprite,fit,time) {
   const happy = joined && g.phase === 'hit' && !wrong
   const x = blend(cx,100,travel)
   const y = blend(cy-22,FOOT-13,travel)-84*arc(travel)
-  if (joined) sprite(animal,x,y-(happy ? 9*Math.abs(Math.sin(time/100)) : 0),0,-1,1)
+  if (joined) sprite(friend,x,y-(happy ? 9*Math.abs(Math.sin(time/100)) : 0),0,-1,1)
   else {
     const scale = blend(1,.74,travel)
     sprite('captive-'+animal,x,y,0,scale,scale)

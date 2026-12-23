@@ -49,29 +49,32 @@ export function draw (ctx, frame) {
   if (g.map) {
     const { cursor, last, campaign } = g.map
     art.picture(ctx,`scene-${CONTENT[cursor].id}`)
+    const page = Math.floor(cursor/10)
     for (const [i,room] of CONTENT.entries()) {
+      if (Math.floor(i/10) !== page) continue
       const chosen = i === cursor
       const locked = i > last
       const shake = chosen && g.wobble > 0 ? Math.round(3*Math.sin(g.wobble/23)) : 0
-      const x = 180+(i%3-1)*89+shake
-      const y = 41+Math.floor(i/3)*62
-      const w = chosen ? 82 : 74, h = chosen ? 56 : 50
+      const x = 180+(i%5-2)*62+shake
+      const y = 60+Math.floor((i%10)/5)*82
+      const w = chosen ? 61 : 54, h = chosen ? 64 : 55
       ctx.save()
       if (locked) ctx.globalAlpha = .78
       fit(chosen ? 'filled' : 'slot',[x-w/2,y-h/2,w,h])
-      sprite('level-'+room.number,x-30,y-17)
+      sprite('level-'+room.number,x,y-26)
       if (locked) sprite('lock',x,y,0,1.65,1.65)
       else {
         sprite('captive-'+room.word.toLowerCase(),x,y+(chosen ? bob : 0))
-        if (i !== campaign) sprite('earned',x+29,y-17)
+        if (i !== campaign) sprite('earned',x+17,y+20)
       }
       ctx.restore()
       if (chosen) {
-        sprite('lit',x-49+bob,y)
-        sprite('button',x+31,y+18)
+        sprite('lit',x-20+bob,y+19)
+        sprite('button',x,y+23)
       }
     }
-    sprite('horizontal',107,216)
+    for (let i=0;i<2;i++) sprite(i===page ? 'earned' : 'empty',169+i*22,212)
+    sprite('horizontal',97,216)
     sprite('vertical',137,216)
     sprite('back-button',222,216)
     sprite('return',247,216)
@@ -80,8 +83,10 @@ export function draw (ctx, frame) {
   if (g.phase === 'story' || g.ended) {
     art.picture(ctx,g.ended ? 'feast' : 'capture')
     if (g.ended) for (const room of CONTENT) {
-      const x = 35 + (room.number-1)*36
-      sprite(room.word.toLowerCase(),x,231-5*hop(time/165+room.number),0,x>180 ? .75 : -.75,.75)
+      // Loop the rescued animals across the floor, below the two buttons.
+      const width = CONTENT.length*34
+      const x = (room.number*34 - (g.elapsed/39)%width + width)%width - 17
+      if (x < 377) sprite(room.animal,x,228-3*hop(time/165+room.number),0,.88,.88)
     }
     sprite('button',313,206+bob,0,1.4,1.4)
     if (g.ended) mapHint(39,200)
@@ -129,10 +134,16 @@ export function draw (ctx, frame) {
 
   // The little route along the ground lights up as each room is cleared.
   if (phase === 'aim' && !frame.trailer) mapHint(294,219)
-  for (const room of CONTENT) {
+  const first = level.number <= 10 ? 0 : 10
+  sprite('level-'+level.number,39,219)
+  if (g.fast) {
+    sprite('lit',302,218)
+    sprite('lit',315,218)
+  }
+  for (const room of CONTENT.slice(first,first+10)) {
     const current = room === level
     sprite(room.number <= level.number ? 'earned' : 'empty',
-      180 + (room.number-5)*22, current ? 214+bob : 220)
+      171 + (room.number-first-5.5)*22, current ? 214+bob : 220)
   }
   if (level.pickup && !passing) {
     const { upgrade, pickup } = level
@@ -152,12 +163,12 @@ export function draw (ctx, frame) {
         const step = (ms%2800)/2800
         if (step < .5) {
           sprite(upgrade,308,24)
-          sprite('arrow',273+step*51,24)
+          sprite('arrow',level.word.length===5 ? 294+step*22 : 273+step*51,24)
         } else {
           const fly = (step-.5)*2
           const spread = upgrade === 'triple' ? [-1,0,1] : [0]
           if (upgrade === 'breaker' && fly < .8) fit('masonry',[310,9,12,30])
-          for (const n of spread) sprite(upgrade+'-shot',273+fly*49,24+n*fly*15,n*.18,1.65,1.2)
+          for (const n of spread) sprite(upgrade+'-shot',level.word.length===5 ? 300+fly*22 : 273+fly*49,24+n*fly*15,n*.18,level.word.length===5 ? 1 : 1.65,1.2)
           if (upgrade === 'breaker') dust(315,27,(fly-.8)*5)
         }
       }
@@ -195,7 +206,7 @@ export function draw (ctx, frame) {
   level.knights.forEach((k,i) => {
     if (g.gone.includes(i)) return
     const big = k.hits === 2
-    const taps = gate && i === (level.guard === 'wood' ? 1 : 2)
+    const taps = gate && i === (level.knights.length-1)
     const walk = taps ? Math.max(0, Math.min(1,intro/260,(830-intro)/290)) : 0
     const pose = miss && thrower === i && ms < 270 ? 'throw' : taps && knocking ? 'knock' : 'knight'
     const leap = hit && g.events.includes('shield') ? Math.min(1,ms/600) : 1

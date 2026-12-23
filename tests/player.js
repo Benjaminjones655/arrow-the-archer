@@ -28,10 +28,12 @@ function nearest (g,options) {
   const target = options.reduce((best,s) => !best || cost(s)<cost(best) ? s : best,null)
   return target ? [target.aim,target.power] : [g.aim,g.power]
 }
-export function next ({screen, paused, play}) {
+export function next ({screen, paused, play, scratch, silent}, fastForward = scratch && silent) {
   if (screen === 'title') return 'a'
   if (paused) return 'b'
   if (play.map) return 'b'
+  // The timed player presses B like a player skipping the animations.
+  if (fastForward && play.phase === 'flight' && !play.fast) return 'b'
   if (['choose','story','pass'].includes(play.phase)) return 'a'
   if (play.phase !== 'aim') return null
   const [aim,power] = plan(play)

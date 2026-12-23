@@ -1,0 +1,31 @@
+{
+  "prompt": "High resolution 3:2 landscape contact sheet of exactly NINE distinct pixel art game backgrounds, a grid of 3 equal columns by 3 equal rows, no gutters or borders. Each scene is itself 3:2 landscape. Gorgeous original 16-bit side-scrolling children’s archery game. Chunky visible square pixels, bright rich colors and atmospheric depth, no dithering. In EACH of the 9 scenes, flat horizontal PLATFORM of grass or brick spans entire width at precisely 80% down that cell. Earth or brick cross section bottom fifth. Almost empty open sky for gameplay above, light clouds, frame very edges with foliage, mountains far in distance along the bottom behind the flat platform. ZERO characters, items, enemies or UI, text or labels. Top row from left: sunrise birch meadow, sunny windmill farm, turquoise lake waterfall. Middle row from left: alpine snowy pines, golden autumn valley, lavender mountain pasture. Bottom row from left: giant glowing mushroom forest, moonlit river with distant silvery castle, dusk approaching castle across a bridge. Adventure fantasy, beautiful and colorful, very simple in the middle, no objects on the playing platform. Tiles perfectly aligned.",
+  "refs": [],
+  "model": "OpenAI built-in imagegen",
+  "sheet": "expedition.png",
+  "colors": 32,
+  "tol": 85,
+  "ink": [
+    32,
+    19,
+    46
+  ],
+  "screens": [
+    "birch",
+    "mill",
+    "falls",
+    "frost",
+    "amber",
+    "meadow",
+    "glow",
+    "moon",
+    "bridge"
+  ],
+  "out": "art/amber.png",
+  "col": 1,
+  "row": 1,
+  "floor": 0.81,
+  "grid": 3,
+  "width": 360,
+  "height": 240
+}

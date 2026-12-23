@@ -23,10 +23,11 @@ function actions (g,level) {
 test('each animal has a portrait, a distinct letter key for every slot and a reachable spelling path',()=>{
   for (const level of CONTENT) {
     const {word,keys} = level
-    assert.equal(word.length,level.number>5 ? 4 : 3)
-    assert.equal(keys.length,word.length)
-    assert.ok(SHEET.sprites[word.toLowerCase()])
-    for (const glyph of word) assert.ok(SHEET.sprites['type-'+glyph])
+    assert.equal(word.length,level.number<=5 || [10,11].includes(level.number) ? 3 : level.number<=15 ? 4 : 5)
+    assert.equal(keys.length,word.length+level.decoys.length)
+    assert.equal(new Set(word+level.decoys).size,keys.length)
+    assert.ok(SHEET.sprites[level.animal])
+    for (const glyph of word+level.decoys) assert.ok(SHEET.sprites['type-'+glyph])
     for (const misses of [0,3]) {
       const initialState = initial(PASSWORDS[level.id](newSave()))
       const variants = [[],level.knights.map((_,i)=>i)]
@@ -133,7 +134,7 @@ test('an older launch still reaches the knight even when a new letter now sits o
 })
 
 test('a triple shot hitting two different keys uses the first contact only',()=>{
-  const room=CONTENT.at(-1)
+  const room=CONTENT.find(r=>r.id==='throne')
   const g={...initial(PASSWORDS[room.id](newSave())),gone:['pickup'],aim:4,power:5}
   const shot=launch(g)
   const keys=[shot,...shot.extras].filter(a=>String(a.hit).startsWith('key-')).sort((a,b)=>a.end-b.end)

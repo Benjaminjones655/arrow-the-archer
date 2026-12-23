@@ -2,7 +2,7 @@ import { next } from './player.js'
 
 export const RUNS = 20
 export const PLAYERS = {
-  careful: next,
+  careful: state => next(state,true),
   exploring: (state, random) => {
     if (!state.paused && state.play?.phase === 'aim' && random() < 0.35) {
       return ['up','down','left','right','a'][Math.floor(random()*5)]

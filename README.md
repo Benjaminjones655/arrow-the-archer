@@ -2,7 +2,7 @@
 
 [Play locally](http://127.0.0.1:8336/?bare) · [Cubby shell](http://127.0.0.1:8336/) · [Watch the gameplay trailer](art/trailer.webm) · [Handoff notes](HANDOFF.md)
 
-The knights have captured nine woodland creatures. Help Arrow and Fox bring them home for the castle feast. All nine rooms support solo and pass-and-play co-op. You can take as many shots as you need. Each mode saves its own progress on this device.
+The knights have captured 20 animals. Help Arrow and Fox bring them home for the castle feast. All 20 rooms support solo and pass-and-play co-op. You can take as many shots as you need. Each mode saves its own progress on this device.
 
 ## Play
 
@@ -22,9 +22,9 @@ In co-op, each person takes one shot. Pass the device to the archer shown receiv
 
 ## Replay a level
 
-Press **X** while choosing archers, aiming or celebrating at the feast. Use the arrow keys to pick a level, then press **Z** to play or **X** to cancel. Stars mark completed levels and locks mark levels you haven't reached yet.
+Press **X** while choosing archers, aiming or celebrating at the feast. Move left or right one room, or up or down five rooms, to cross between the two map pages and pick a level, then press **Z** to play or **X** to cancel. Stars mark completed levels and locks mark levels you haven't reached yet.
 
-Replaying an earlier level leaves your campaign save intact. Finish the replay to return automatically, or choose your current level on the map to go back sooner. After the feast, all nine levels stay available in that mode even when you start a new run.
+Replaying an earlier level leaves your campaign save intact. Finish the replay to return automatically, or choose your current level on the map to go back sooner. After the feast, all 20 levels stay available in that mode even when you start a new run.
 
 ## Rescue the animals
 
@@ -32,13 +32,15 @@ Look at the animal beside the empty slots. Shoot the gold keys to spell its name
 
 Listen for the name of each letter you hit, even if it's out of order. When the word is complete, the letters bounce as the game spells it again and says the animal's name, as in “O, W, L, owl.”
 
-The first five rescues are **CAT, DOG, BUG, BAT** and **OWL**. The last four are **FROG, DUCK, BIRD** and **BEAR**. A complete word makes a magic key that opens the cage. The animal joins the archers and stays with them until the room ends.
+The first five rescues are **CAT, DOG, BUG, BAT** and **OWL**. Rooms 6–9 are **FROG, DUCK, BIRD** and **BEAR**. A complete word makes a magic key that opens the cage. The animal joins the archers and stays with them until the room ends.
+
+Rooms 10–11 introduce an extra key with **FOX** and **HEN**. Rooms 12–15 add **FISH, WOLF, HARE** and **LAMB**. Rooms 16–20 feature **SNAIL, MOUSE, HORSE, ROBIN** and **TIGER**. Listen for the animal’s name when you enter these rooms. One or two spare letters can send your keys back. They disappear once you rescue the animal.
 
 Both the rescue and the knights count. You can work on either goal at any time. In co-op both archers build the same word. If a volley touches several keys, only the first one struck counts.
 
 ## Music
 
-Press Z to start audio in the browser. [Through the Greenwood](audio/forest.mp3) plays in rooms 1–4. At the rampart in room 5, the music shifts to [Lanterns at the Gate](audio/castle.mp3) for the rest of the climb to the throne room.
+Press Z to start audio in the browser. [Through the Greenwood](audio/forest.mp3) plays in rooms 1–4. At the rampart in room 5, the music shifts to [Lanterns at the Gate](audio/castle.mp3) for the climb to the throne room. The woodland theme returns for rooms 10–16 and the castle theme for rooms 17–20.
 
 ## Special arrows
 
@@ -49,6 +51,8 @@ Shoot the floating badge to upgrade all subsequent shots in that room. Both arch
 | 7 · Courtyard | Winged arrow | Extends your range to reach the distant tower. |
 | 8 · Great hall | Hammer | Breaks the orange-cracked stone behind the barrels. Plain gray stone stays solid. |
 | 9 · Throne room | Three arrows | Fires a fan of arrows. Land at least two on the roof together to crack it, then do it again to open it. |
+
+The same upgrades return in rooms 13, 19 and 20, respectively. Press B during flight to fast-forward that shot only. This skips the spoken recap if the shot completes the word.
 
 The Big Knight loses his crown before his armor. Press Z at the feast to replay. To switch modes, pause and choose the house.
 

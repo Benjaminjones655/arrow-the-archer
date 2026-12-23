@@ -2,10 +2,13 @@
 // Time the tile animation and narration from the same clock as the rescue.
 export const speech = {
   A:'say-A', B:'say-B', C:'say-C', D:'say-D', E:'say-E',
-  F:'say-F', G:'say-G', I:'say-I', K:'say-K', L:'say-L',
-  O:'say-O', R:'say-R', T:'say-T', U:'say-U', W:'say-W',
+  F:'say-F', G:'say-G', H:'say-H', I:'say-I', K:'say-K',
+  L:'say-L', M:'say-M', N:'say-N', O:'say-O', R:'say-R',
+  S:'say-S', T:'say-T', U:'say-U', W:'say-W', X:'say-X',
   BAT:'say-BAT', BEAR:'say-BEAR', BIRD:'say-BIRD', BUG:'say-BUG', CAT:'say-CAT',
-  DOG:'say-DOG', DUCK:'say-DUCK', FROG:'say-FROG', OWL:'say-OWL',
+  DOG:'say-DOG', DUCK:'say-DUCK', FISH:'say-FISH', FOX:'say-FOX', FROG:'say-FROG',
+  HARE:'say-HARE', HEN:'say-HEN', HORSE:'say-HORSE', LAMB:'say-LAMB', MOUSE:'say-MOUSE',
+  OWL:'say-OWL', ROBIN:'say-ROBIN', SNAIL:'say-SNAIL', TIGER:'say-TIGER', WOLF:'say-WOLF',
 }
 
 export function readback (word) {

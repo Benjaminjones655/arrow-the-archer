@@ -4,9 +4,9 @@ import { deflateSync } from 'node:zlib'
 import { readPng } from '../kit/tests/png.js'
 import { CANVAS, FOOT } from '../src/layout.js'
 const [W,H] = CANVAS
-function paint (name, source, col, row, floor, grid = 2) {
+function paint (name, source, col, row, floor, grid = 2, columns = grid) {
   const src = readPng(readFileSync('art/src/' + source + '.png'))
-  const w = src.width/grid, h = src.height/grid
+  const w = src.width/columns, h = src.height/grid
   const grass = floor * h
   const edge = y => Math.round(row*h + (y <= FOOT ? y * grass / FOOT :
     grass + (y - FOOT) * (h - grass) / (H - FOOT)))
@@ -27,7 +27,7 @@ function paint (name, source, col, row, floor, grid = 2) {
   const out = 'art/' + name + '.png'
   writeFileSync(out, png(pixels))
   const recipe = JSON.parse(readFileSync('art/recipes/'+source+'.json'))
-  writeFileSync('art/recipes/'+name+'.json',JSON.stringify({ ...recipe, out, col, row, floor, grid, width:W, height:H },null,2)+'\n')
+  writeFileSync('art/recipes/'+name+'.json',JSON.stringify({ ...recipe, out, col, row, floor, grid, ...(grid === columns ? {} : {columns}), width:W, height:H },null,2)+'\n')
 }
 
 paint('hills','woods',0,0,.766)
@@ -41,6 +41,12 @@ paint('throne','castle',1,1,.758)
 paint('ground','ground',0,0,890/readPng(readFileSync('art/src/ground.png')).height,1)
 for (const name of ['opening','feast','capture']) paint(name,name,0,0,FOOT/H,1)
 paint('title','cover',0,0,FOOT/H,1)
+
+// The northern trail is painted as nine tiles and two stacked indoor scenes.
+const trail = JSON.parse(readFileSync('art/recipes/expedition.json')).screens
+trail.forEach((name,i) => paint(name,'expedition',i%3,Math.floor(i/3),.81,3))
+paint('cloister','keep',0,0,.714,2,1)
+paint('palace','keep',0,1,.714,2,1)
 
 // Starter's RGB encoder from block.mjs
 function png (pixels) {

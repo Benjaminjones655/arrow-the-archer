@@ -37,14 +37,64 @@ const rescues = [
   { word:'BEAR', cage:[314,132], keys:[[115,121],[166,101],[224,78],[102,171]] }
 ]
 
-export const CONTENT = levels.map((row, index) => {
+const groundKnight = x => ({box:[x,156,36,40]})
+const mountainPass = {
+  knights:levels[6].knights, solid:levels[6].solid, ...extras.courtyard
+}
+
+// The second expedition keeps save indices 0–8 stable. Each keys list starts
+// with the animal's spelling, then one or two believable wrong letters.
+const trail = [
+  { id:'birch', word:'FOX', decoys:'B', adds:'Find a fox among extra letters',
+    cage:[310,196], keys:[[109,69],[177,69],[125,169],[245,117]],
+    knights:[groundKnight(150),groundKnight(245)] },
+  { id:'mill', word:'HEN', decoys:'A', adds:'Tell HEN from HAN',
+    cage:[315,196], keys:[[117,157],[97,73],[177,73],[253,125]],
+    knights:[groundKnight(144),groundKnight(246)], solid:[[208,143,18,53]] },
+  { id:'falls', word:'FISH', decoys:'T', adds:'Find SH above a gate',
+    cage:[313,196], keys:[[149,121],[105,77],[109,157],[177,77],[273,109]],
+    knights:[groundKnight(136),groundKnight(248)],
+    guard:'wood', guards:[{box:[205,126,20,70],hits:1}] },
+  { id:'frost', start:[5,1], word:'WOLF', decoys:'A', adds:'Spell with a range boost and a spare vowel',
+    cage:[261,196], keys:[[153,101],[201,121],[265,105],[181,61],[113,161]],
+    ...mountainPass },
+  { id:'amber', word:'HARE', decoys:'ON', adds:'Ignore two decoys on a raised wall',
+    cage:[300,196], keys:[[177,125],[97,81],[141,61],[117,165],[193,69],[129,117]],
+    knights:[groundKnight(140),{box:[212,100,36,40]}], solid:[[202,140,58,56]] },
+  { id:'meadow', word:'LAMB', decoys:'DR', adds:'Find a silent B among three guards',
+    cage:[310,196], keys:[[97,121],[145,125],[113,169],[125,81],[181,93],[234,117]],
+    knights:[groundKnight(137),groundKnight(193),groundKnight(243)] },
+  { id:'glow', word:'SNAIL', decoys:'T', adds:'Spell a five-letter word',
+    cage:[313,196], keys:[[101,73],[117,169],[189,145],[153,65],[133,117],[237,117]],
+    knights:[groundKnight(135),groundKnight(250)], solid:[[213,146,18,50]] },
+  { id:'moon', word:'MOUSE', decoys:'A', adds:'Pick out the vowels in MOUSE',
+    cage:[314,196], keys:[[109,169],[213,61],[105,69],[169,93],[133,125],[233,109]],
+    knights:[groundKnight(140),groundKnight(251)],
+    guard:'wood', guards:[{box:[194,121,22,75],hits:1}] },
+  { id:'bridge', word:'HORSE', decoys:'DN', adds:'Cross the bridge with two spare consonants',
+    cage:[310,196], keys:[[97,121],[221,65],[285,109],[157,101],[125,161],[105,73],[209,129]],
+    knights:[groundKnight(150),groundKnight(243)], solid:[[212,158,18,38]] },
+  { id:'cloister', word:'ROBIN', decoys:'AE', adds:'Break through the cloister after spelling ROBIN',
+    cage:[313,196], keys:[[184,108],[232,108],[163,63],[214,63],[106,159],[283,114],[136,117]],
+    knights:[groundKnight(145),groundKnight(253)],
+    guard:'barrel', guards:[{box:[197,134,22,62],hits:2}], upgrade:'breaker', pickup:[100,53,28,28], masonry:[230,134,18,62] },
+  { id:'palace', word:'TIGER', decoys:'AS', adds:'Rescue TIGER and break the palace roof',
+    cage:[313,196], keys:[[100,114],[145,75],[199,111],[193,63],[118,159],[250,81],[151,123]],
+    knights:[groundKnight(145),{box:[254,148,44,48],hits:2}], solid:[[222,126,14,70]],
+    guard:'roof', guards:[{box:[228,112,72,12],hits:2}], upgrade:'triple', pickup:[100,64,28,28] },
+]
+
+export const CONTENT = [...levels,...trail].map((row, index) => {
   const extra = extras[row.id] || {}
   const uses = ['a','b']
-  if (row.change === 'power' || row.change === 'both') uses.push('left','right')
-  if (row.change === 'aim' || row.change === 'both') uses.push('up','down')
+  if (row.change !== 'aim') uses.push('left','right')
+  if (row.change !== 'power') uses.push('up','down')
+  const word = row.word ?? rescues[index].word
   return {
-    solid: [], guards: [], lesson: null, adds: lessons[index], uses,
-    ...row, ...extra, ...rescues[index], number: index + 1
+    animal:word === 'FOX' ? 'fox-kit' : word.toLowerCase(),
+    solid: [], guards: [], decoys:'', lesson: null, adds: lessons[index], uses,
+    music: index < 4 || (index >= 9 && index < 16) ? 'forest' : 'castle',
+    change:'both', start:[1,1], ...row, ...extra, ...rescues[index], number: index + 1
   }
 })
 export const byId = Object.fromEntries(CONTENT.map(row => [row.id, row]))
